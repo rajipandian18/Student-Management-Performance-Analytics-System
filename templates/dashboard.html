@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Performance Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <h1>Student Management System</h1>
+    <h2>Performance Analytics Dashboard</h2>
+
+    {% if analytics %}
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h3>Total Students</h3>
+            <p>{{ analytics.total_students }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Average Marks</h3>
+            <p>{{ analytics.average_marks }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Highest Marks</h3>
+            <p>{{ analytics.highest_marks }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Lowest Marks</h3>
+            <p>{{ analytics.lowest_marks }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Class Topper</h3>
+            <p>{{ analytics.topper }}</p>
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <p>No student records available.</p>
+
+    {% endif %}
+    <div class="card" style="margin: 30px auto; max-width: 850px;">
+
+    <h3>Student Performance Chart</h3>
+
+    <img
+        src="{{ url_for('static', filename='images/performance_chart.png') }}"
+        alt="Student Performance Chart"
+        style="width: 100%; max-width: 750px;"
+    >
+
+</div><h2>Department-wise Performance Analysis</h2>
+
+{% if department_data %}
+
+<div class="dashboard">
+
+    {% for department in department_data %}
+
+    <div class="card">
+
+        <h3>{{ department.Department }} Department</h3>
+
+        <p>Total Students: {{ department.total_students }}</p>
+
+        <p>Average Marks: {{ department.average_marks }}</p>
+
+        <p>Highest Marks: {{ department.highest_marks }}</p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<p>No department records available.</p>
+
+{% endif %}
+
+
+    <div class="navigation">
+        <a href="/students">View Student Records</a>
+        <a href="/">Back to Home</a>
+    </div>
+
+</body>
+</html>

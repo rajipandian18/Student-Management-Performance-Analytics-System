@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <h1>Student Management System</h1>
+
+    <h2>Welcome to Student Management & Performance Analytics System</h2>
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h3>Register Student</h3>
+            <p>Add new student details</p>
+            <a href="/add_student">Register Now</a>
+        </div>
+
+        <div class="card">
+            <h3>Student Records</h3>
+            <p>View, edit and delete student records</p>
+            <a href="/students">View Records</a>
+        </div>
+
+        <div class="card">
+            <h3>Performance Dashboard</h3>
+            <p>Analyze student performance</p>
+            <a href="/dashboard">View Analytics</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

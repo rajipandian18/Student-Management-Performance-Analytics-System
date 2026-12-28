@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+*.py[cod]
+.env
+database/*.db
+static/images/performance_chart.png
